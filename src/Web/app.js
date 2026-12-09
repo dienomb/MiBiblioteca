@@ -265,7 +265,7 @@ function renderBooks(books) {
 // Fetch and display last update time
 async function updateLastUpdateTime() {
     try {
-        const response = await fetch('https://api.github.com/repos/dienomb/MiBiblioteca/commits?path=data/books.json&page=1&per_page=1');
+        const response = await fetch('https://api.github.com/repos/dienomb/MiBiblioteca/commits?sha=catalog-data&path=data/books.json&page=1&per_page=1');
         const commits = await response.json();
 
         if (commits && commits.length > 0) {
