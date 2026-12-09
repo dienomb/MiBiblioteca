@@ -17,7 +17,7 @@ Automatically tracks reserved books from the Madrid Public Library system. Scrap
 
 ### 1. Fork This Repository
 
-Click the "Fork" button at the top of this page to create your own copy.
+Click the "Fork" button at the top of this page to create your own copy. Create a `catalog-data` branch from `main` to seed the catalog, and replace `dienomb/MiBiblioteca` in `src/Web/app.js` and `src/Web/trigger.js` with your fork's owner and repository name.
 
 ### 2. Configure GitHub Secrets
 
@@ -25,6 +25,8 @@ Go to your repository **Settings** → **Secrets and variables** → **Actions**
 
 - `LIBRARYUSERNAME` - Your Madrid library card number
 - `LIBRARYPASSWORD` - Your Madrid library password
+
+GitHub Actions uses its built-in `GITHUB_TOKEN` to publish catalog updates. The library credentials are the only required repository secrets.
 
 ### 3. Enable GitHub Pages
 
@@ -66,10 +68,10 @@ MiBiblioteca/
    - Navigates through iframe-based authentication
    - Extracts book titles and due dates
    - Merges with existing data (deduplicates by title, case-insensitive)
-   - Commits updated `data/books.json` to repository
+   - Loads the previous catalog from `catalog-data` and commits updated JSON and covers back to that branch
 
 2. **Web Interface** (HTML + CSS + JavaScript)
-   - Loads `books.json` directly from GitHub raw URL
+   - Loads the catalog JSON and covers from `catalog-data`
    - Displays books with search functionality
    - Shows due date warnings with color coding
    - Fetches last update time from GitHub API
@@ -132,7 +134,7 @@ Common issues:
 
 ### Books Not Showing
 
-- Verify `data/books.json` has content in the repository
+- Verify `data/books.json` has content on the `catalog-data` branch
 - Check browser console for JavaScript errors
 - GitHub raw URL may be cached (wait 5 minutes)
 
@@ -144,7 +146,7 @@ Common issues:
 
 ## 📝 Data Format
 
-Books are stored in `data/books.json`:
+The live catalog is stored in `data/books.json` on the `catalog-data` branch. If a second account is configured, its catalog is stored in `data/books2.json`.
 
 ```json
 [
