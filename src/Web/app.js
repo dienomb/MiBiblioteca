@@ -1,8 +1,8 @@
 const DATA_URLS = {
-    user1: 'https://raw.githubusercontent.com/dienomb/MiBiblioteca/main/data/books.json',
-    user2: 'https://raw.githubusercontent.com/dienomb/MiBiblioteca/main/data/books2.json'
+    user1: 'https://raw.githubusercontent.com/dienomb/MiBiblioteca/catalog-data/data/books.json',
+    user2: 'https://raw.githubusercontent.com/dienomb/MiBiblioteca/catalog-data/data/books2.json'
 };
-const DATA_BASE_URL = 'https://raw.githubusercontent.com/dienomb/MiBiblioteca/main/data/';
+const DATA_BASE_URL = 'https://raw.githubusercontent.com/dienomb/MiBiblioteca/catalog-data/data/';
 
 let booksByUser = { user1: [], user2: [] };
 let allBooks = [];
