@@ -1,8 +1,8 @@
 const DATA_URLS = {
-    user1: 'https://raw.githubusercontent.com/dienomb/MiBiblioteca/main/data/books.json',
-    user2: 'https://raw.githubusercontent.com/dienomb/MiBiblioteca/main/data/books2.json'
+    user1: 'https://raw.githubusercontent.com/dienomb/MiBiblioteca/catalog-data/data/books.json',
+    user2: 'https://raw.githubusercontent.com/dienomb/MiBiblioteca/catalog-data/data/books2.json'
 };
-const DATA_BASE_URL = 'https://raw.githubusercontent.com/dienomb/MiBiblioteca/main/data/';
+const DATA_BASE_URL = 'https://raw.githubusercontent.com/dienomb/MiBiblioteca/catalog-data/data/';
 
 let booksByUser = { user1: [], user2: [] };
 let allBooks = [];
@@ -265,7 +265,7 @@ function renderBooks(books) {
 // Fetch and display last update time
 async function updateLastUpdateTime() {
     try {
-        const response = await fetch('https://api.github.com/repos/dienomb/MiBiblioteca/commits?path=data/books.json&page=1&per_page=1');
+        const response = await fetch('https://api.github.com/repos/dienomb/MiBiblioteca/commits?sha=catalog-data&path=data/books.json&page=1&per_page=1');
         const commits = await response.json();
 
         if (commits && commits.length > 0) {
